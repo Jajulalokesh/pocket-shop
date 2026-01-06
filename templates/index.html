@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <h1>Pocket Shop Tech</h1>
+    <p>Your one-stop shop for pocket-sized smart tech gadgets.</p>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h3>⚡ Fast Delivery</h3>
+        <p>Get your gadgets delivered quickly and safely.</p>
+    </div>
+    <div class="feature-card">
+        <h3>🔒 Secure Payments</h3>
+        <p>100% secure and trusted payment methods.</p>
+    </div>
+    <div class="feature-card">
+        <h3>📱 Pocket Gadgets</h3>
+        <p>Compact, powerful, and affordable tech.</p>
+    </div>
+</section>
+
+<h2 style="padding:20px">Our Vendors</h2>
+
+<div class="vendor-grid">
+    {% for v in vendors.values() %}
+    <div class="vendor-card">
+        <h3>{{ v.name }}</h3>
+        <a class="btn" href="/store/{{ v.id }}">View Store</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="payment-section">
+    <h2 class="page-title">Payment</h2>
+
+    <form id="paymentForm" class="payment-form" action="{{ url_for('checkout') }}" method="POST">
+        <div class="form-group">
+            <label>Card Holder Name</label>
+            <input type="text" placeholder="Lokesh" required>
+        </div>
+
+        <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" placeholder="1234 5678 9012 3456" required>
+        </div>
+
+        <div class="form-inline">
+            <div class="form-group">
+                <label>Expiry Date (MM/YY)</label>
+                <input type="text" placeholder="MM/YY" required>
+            </div>
+            <div class="form-group">
+                <label>CVV</label>
+                <input type="password" placeholder="123" required>
+            </div>
+        </div>
+
+        <button type="submit" id="payBtn" class="btn-pay">Pay Now</button>
+        <button type="button" class="btn-back" onclick="window.history.back()">Back</button>
+    </form>
+</section>
+
+<div id="loading" class="loading-overlay" style="display:none;">
+    <div class="spinner"></div>
+    <p>Processing Payment...</p>
+</div>
+
+<script>
+const form = document.getElementById("paymentForm");
+const loading = document.getElementById("loading");
+const payBtn = document.getElementById("payBtn");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault(); // prevent instant submission
+    payBtn.disabled = true;
+    form.querySelectorAll("input").forEach(input => input.disabled = true);
+    loading.style.display = "flex";
+
+    // simulate realistic 3-second processing delay
+    setTimeout(() => {
+        form.submit(); // actually submit to Flask after delay
+    }, 3000);
+});
+</script>
+
+<style>
+.payment-section {
+    max-width: 500px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+}
+.payment-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.payment-form .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+.payment-form input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+.form-inline {
+    display: flex;
+    gap: 10px;
+}
+.btn-pay, .btn-back {
+    width: 48%;
+    padding: 12px;
+    font-size: 16px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn-pay {
+    background: #4caf50;
+    color: #fff;
+}
+.btn-pay:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.btn-back {
+    background: #ccc;
+    color: #333;
+}
+.loading-overlay {
+    position: fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.spinner {
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #4caf50;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg);}
+    100% { transform: rotate(360deg);}
+}
+.loading-overlay p {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+
+{% endblock %}
